@@ -14,9 +14,13 @@ from fastapi.staticfiles import StaticFiles
 from cloudops.spn import SAMPLE_CREDENTIALS, build_expiry_report
 
 APP_VERSION = "0.2.0"
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[3]
 DASHBOARD = ROOT / "applications" / "dashboard"
-app = FastAPI(title="CloudOps Automation Platform", description="Local-first operations, governance, and automation API.", version=APP_VERSION)
+app = FastAPI(
+    title="CloudOps Automation Platform",
+    description="Local-first operations, governance, and automation API.",
+    version=APP_VERSION,
+)
 app.mount("/assets", StaticFiles(directory=DASHBOARD / "assets"), name="assets")
 
 
