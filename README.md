@@ -39,6 +39,23 @@ ruff check .
 pytest
 ```
 
+## Public deployment on Render (free)
+
+The repository includes a Render Blueprint at `render.yaml`. To deploy:
+
+1. Sign in to [Render](https://render.com/) and connect your GitHub account.
+2. Open [Render Blueprints](https://dashboard.render.com/blueprints) and choose **New Blueprint Instance**.
+3. Select `amitkrjha1996/cloudops-automation-platform` and the `main` branch.
+4. Review the Blueprint. It creates one free Docker web service in Singapore and uses `/health` for health checks.
+5. Apply the Blueprint and wait for the first build and deploy to finish.
+6. Open the generated `onrender.com` URL. The dashboard is at the root path and API docs are at `/docs`.
+
+The service automatically deploys on commits to `main`. Render's free web services spin down after 15 minutes without traffic and can take about a minute to wake. Free services are suitable for a portfolio demo, not a production availability commitment. See [Render free instance limitations](https://render.com/docs/free).
+
+No Azure subscription, cloud credentials, database, or persistent disk is required for this synthetic-data demo. The application does not store user accounts or persistent business data.
+
+See [Render deployment notes](docs/deployment-render.md) for the deployment configuration and verification checklist.
+
 ## Docker Compose
 
 ```bash
@@ -83,10 +100,10 @@ Terraform formatting, initialization, and validation run in GitHub Actions witho
 - [x] Responsive dashboard connected to API
 - [x] Terraform resource-group module behind explicit opt-in
 - [x] .NET, Node.js, and React container templates
-- [ ] Trivy image scanning, SBOM generation, and signing pipeline
+- [x] Trivy image scanning and SBOM generation in CI; image signing remains future work
 - [ ] Approval-gated Azure OIDC deployment
-- [ ] Grafana dashboards and richer metrics
-- [ ] SPN rotation simulator with approval, audit, and rollback
+- [x] Grafana dashboard starter and Prometheus scrape configuration
+- [x] SPN rotation simulator with approval, audit, and rollback
 
 ## License
 
