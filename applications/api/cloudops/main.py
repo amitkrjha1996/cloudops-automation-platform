@@ -9,8 +9,8 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, PlainTextResponse
-from pydantic import BaseModel
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 
 from cloudops.spn import SAMPLE_CREDENTIALS, build_expiry_report, simulate_rotation
 
@@ -42,8 +42,11 @@ def readiness() -> dict[str, str]:
 
 @app.get("/metrics", response_class=PlainTextResponse, tags=["observability"])
 def metrics() -> str:
-    return (\n        "# HELP cloudops_api_up API health state.\\n"\n        "# TYPE cloudops_api_up gauge\\n"\n        "cloudops_api_up 1\\n"\n    )
-
+    return (
+        "# HELP cloudops_api_up API health state.\n"
+        "# TYPE cloudops_api_up gauge\n"
+        "cloudops_api_up 1\n"
+    )
 
 @app.get("/api/v1/platform", tags=["platform"])
 def platform_inventory() -> dict[str, Any]:
