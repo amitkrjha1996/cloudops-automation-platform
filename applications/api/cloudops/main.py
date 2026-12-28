@@ -8,8 +8,8 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query
-from pydantic import BaseModel
 from fastapi.responses import FileResponse, PlainTextResponse
+from pydantic import BaseModel
 from fastapi.staticfiles import StaticFiles
 
 from cloudops.spn import SAMPLE_CREDENTIALS, build_expiry_report, simulate_rotation
@@ -42,7 +42,7 @@ def readiness() -> dict[str, str]:
 
 @app.get("/metrics", response_class=PlainTextResponse, tags=["observability"])
 def metrics() -> str:
-    return "# HELP cloudops_api_up API health state.\n# TYPE cloudops_api_up gauge\ncloudops_api_up 1\n"
+    return (\n        "# HELP cloudops_api_up API health state.\\n"\n        "# TYPE cloudops_api_up gauge\\n"\n        "cloudops_api_up 1\\n"\n    )
 
 
 @app.get("/api/v1/platform", tags=["platform"])
