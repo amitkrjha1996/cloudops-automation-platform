@@ -47,15 +47,13 @@ jobs:
           push: false
           load: true
           tags: cloudops-platform:ci
+      - name: Install Trivy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget
+          wget -qO- https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
       - name: Scan container image with Trivy
-        uses: aquasecurity/trivy-action@v0.28.0
-        with:
-          image-ref: cloudops-platform:ci
-          format: table
-          exit-code: "1"
-          ignore-unfixed: true
-          vuln-type: os,library
-          severity: CRITICAL,HIGH
+        run: trivy image --ignore-unfixed --exit-code 1 --severity HIGH,CRITICAL cloudops-platform:ci
       - name: Generate container image SBOM
         uses: anchore/sbom-action@v0
         with:
