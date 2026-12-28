@@ -1,9 +1,65 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a2b"><title>CloudOps Control Center</title><link rel="stylesheet" href="/assets/dashboard.css"></head>
-<body><aside class="sidebar"><div class="brand"><b>C</b><div><strong>CloudOps</strong><small>CONTROL CENTER</small></div></div><p class="nav-label">WORKSPACE</p><a class="nav active" href="/">▦ &nbsp; Overview</a><a class="nav" href="#identity">◈ &nbsp; Identity governance</a><a class="nav" href="#modules">◇ &nbsp; Platform modules</a><div class="side-foot"><i></i> Local environment</div></aside>
-<main><header><div><small>PLATFORM / OVERVIEW</small><h1>Operations overview</h1></div><div><span class="mode">● LOCAL MODE</span><button id="refresh">↻ Refresh</button></div></header>
-<section class="hero"><small>CLOUDOPS AUTOMATION PLATFORM</small><h2>Your infrastructure. One view.</h2><p>Monitor platform health, identity expiry and automation modules from one control center.</p></section>
-<div class="section-title"><div><small>LIVE STATUS</small><h2>Platform health</h2></div><span id="updated">Loading…</span></div>
-<section class="stats"><article><small>API STATUS</small><strong id="api-status">Checking</strong><span id="api-detail">Health endpoint</span></article><article><small>SPN RECORDS</small><strong id="spn-total">—</strong><span>Synthetic demo inventory</span></article><article><small>EXPIRING IN 30 DAYS</small><strong id="spn-soon">—</strong><span>Requires review</span></article><article><small>EXPIRED</small><strong id="spn-expired">—</strong><span>Past expiry date</span></article></section>
-<section id="identity" class="panel"><div class="panel-title"><div><small>IDENTITY GOVERNANCE</small><h2>Service principal expiry</h2><p>Metadata-only sample report. No credentials are accessed.</p></div><a href="/api/v1/spn/expiring.csv?within_days=60">↓ Export CSV</a></div><div class="scroll"><table><thead><tr><th>APPLICATION</th><th>OWNER TEAM</th><th>EXPIRES</th><th>DAYS LEFT</th><th>STATUS</th></tr></thead><tbody id="spn-rows"><tr><td colspan="5">Loading inventory…</td></tr></tbody></table></div></section>
-<section id="modules" class="panel"><small>CAPABILITIES</small><h2>Platform modules</h2><div id="module-grid" class="modules"></div></section><footer>CloudOps Automation Platform <span>Local-first demo · Synthetic data</span><a href="/docs">API documentation ↗</a></footer></main><script src="/assets/dashboard.js" defer></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="CloudOps Automation Platform operations and identity governance dashboard.">
+  <title>CloudOps Control Center</title>
+  <link rel="stylesheet" href="/assets/dashboard.css">
+</head>
+<body>
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="CloudOps home">
+      <span class="brand-mark">C</span>
+      <span><strong>CloudOps</strong><small>CONTROL CENTER</small></span>
+    </a>
+    <p class="nav-label">WORKSPACE</p>
+    <a class="nav active" href="#overview"><span>▦</span> Overview</a>
+    <a class="nav" href="#identity"><span>◈</span> Identity governance</a>
+    <a class="nav" href="#modules"><span>◇</span> Platform modules</a>
+    <div class="sidebar-card">
+      <span class="eyebrow">ENVIRONMENT</span>
+      <strong><i class="status-dot"></i> Local environment</strong>
+      <small>Safe demo · Synthetic data</small>
+    </div>
+    <div class="side-foot">CLOUDOPS PLATFORM <span>v0.2.0</span></div>
+  </aside>
+
+  <main id="overview">
+    <header class="topbar">
+      <div><div class="breadcrumb">PLATFORM <span>/</span> OVERVIEW</div><h1>Operations overview</h1><p class="subheading">A clear view of platform health and identity governance.</p></div>
+      <div class="top-actions"><span class="mode"><i class="status-dot"></i> LOCAL MODE</span><button id="refresh" type="button"><span aria-hidden="true">↻</span> Refresh data</button></div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow">CLOUDOPS AUTOMATION PLATFORM</span><h2>Infrastructure operations,<br>all in one place.</h2><p>Monitor service health, review synthetic service-principal expiry and explore automation capabilities.</p><a class="hero-link" href="/docs">Explore API documentation <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core">C</div><span class="node node-one"></span><span class="node node-two"></span><span class="node node-three"></span></div>
+    </section>
+
+    <section class="section-block" aria-labelledby="health-heading">
+      <div class="section-heading"><div><span class="eyebrow">LIVE STATUS</span><h2 id="health-heading">Platform health</h2></div><span id="updated" class="updated" role="status" aria-live="polite">Connecting to API…</span></div>
+      <div class="stats">
+        <article class="stat-card"><div class="stat-label"><span class="stat-icon blue">◉</span> API STATUS</div><strong id="api-status" class="stat-value">Checking</strong><span id="api-detail" class="stat-note">Health endpoint</span></article>
+        <article class="stat-card"><div class="stat-label"><span class="stat-icon violet">◈</span> SPN RECORDS</div><strong id="spn-total" class="stat-value">—</strong><span class="stat-note">Synthetic demo inventory</span></article>
+        <article class="stat-card"><div class="stat-label"><span class="stat-icon amber">◷</span> EXPIRING IN 30 DAYS</div><strong id="spn-soon" class="stat-value">—</strong><span class="stat-note">Requires review</span></article>
+        <article class="stat-card"><div class="stat-label"><span class="stat-icon red">!</span> EXPIRED</div><strong id="spn-expired" class="stat-value">—</strong><span class="stat-note">Past expiry date</span></article>
+      </div>
+    </section>
+
+    <section id="identity" class="panel section-block">
+      <div class="panel-heading"><div><span class="eyebrow">IDENTITY GOVERNANCE</span><h2>Service principal expiry</h2><p>Metadata-only sample report. No credentials are accessed or changed.</p></div><a class="secondary-link" href="/api/v1/spn/expiring.csv?within_days=60">↓ <span>Export CSV</span></a></div>
+      <div class="table-toolbar"><label for="spn-filter">Filter records</label><select id="spn-filter"><option value="all">All statuses</option><option value="expired">Expired</option><option value="expires_today">Expires today</option><option value="expiring_soon">Expiring soon</option><option value="healthy">Healthy</option></select><span id="record-count" class="record-count">Loading records…</span></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">APPLICATION</th><th scope="col">OWNER TEAM</th><th scope="col">EXPIRES</th><th scope="col">DAYS LEFT</th><th scope="col">STATUS</th></tr></thead><tbody id="spn-rows"><tr><td colspan="5" class="empty-state">Loading inventory…</td></tr></tbody></table></div>
+      <p class="table-footnote">Demo inventory only. Review real identity records in your approved identity management system.</p>
+    </section>
+
+    <section id="modules" class="panel section-block">
+      <div class="panel-heading"><div><span class="eyebrow">CAPABILITIES</span><h2>Platform modules</h2><p>Current implementation status across the CloudOps toolset.</p></div><span class="module-count" id="module-count">— modules</span></div>
+      <div id="module-grid" class="modules"><div class="module-placeholder">Loading platform modules…</div></div>
+    </section>
+    <footer><span>© CloudOps Automation Platform</span><span>Local-first demo · Synthetic data</span><a href="/docs">API documentation ↗</a></footer>
+  </main>
+  <script src="/assets/dashboard.js" defer></script>
+</body>
+</html>
