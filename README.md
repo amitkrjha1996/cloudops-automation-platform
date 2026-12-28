@@ -3,16 +3,21 @@
 [![CI](https://github.com/amitkrjha1996/cloudops-automation-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/amitkrjha1996/cloudops-automation-platform/actions/workflows/ci.yml)
 [![Security](https://github.com/amitkrjha1996/cloudops-automation-platform/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/amitkrjha1996/cloudops-automation-platform/actions/workflows/security.yml)
 
-A portfolio-grade, local-first platform that brings together infrastructure as code, container engineering, CI/CD, service-principal governance, security checks, and observability.
+A local-first CloudOps platform bringing together a responsive operations dashboard, FastAPI, Terraform, container engineering, CI/CD, SPN expiry governance, and observability.
 
-## What is included
+## Current capabilities
 
-- FastAPI operations API with health, readiness, platform inventory, and SPN expiry JSON/CSV reports.
-- Synthetic identity metadata only. No real credentials or secrets are stored.
-- Terraform starter configuration for optional Azure work.
-- Docker image using a non-root runtime user.
-- GitHub Actions workflows for linting, tests, container builds, and dependency/security checks.
-- Prometheus-compatible metrics endpoint and local monitoring stack.
+- Responsive dashboard connected to the FastAPI service.
+- Health/readiness endpoints, platform inventory, and Prometheus metrics.
+- Synthetic service-principal expiry report with JSON and CSV export.
+- Docker runtime image running as a non-root user.
+- Golden image templates for .NET 10, Node.js 22, and React static applications.
+- Optional Terraform resource-group module. Azure resource creation is disabled by default.
+- GitHub Actions for Python lint/tests, Docker build, Terraform validation, and dependency/security checks.
+
+## Dashboard preview
+
+Start the API and open http://127.0.0.1:8000. The dashboard includes API status, SPN expiry counts, the metadata table, CSV export, and module status. API documentation is at http://127.0.0.1:8000/docs.
 
 ## Quick start
 
@@ -27,15 +32,6 @@ python -m pip install -e ".[dev]"
 uvicorn cloudops.main:app --reload --app-dir applications/api
 ```
 
-Open the API documentation at http://127.0.0.1:8000/docs.
-
-Useful endpoints:
-- `/health` and `/ready`
-- `/api/v1/platform`
-- `/api/v1/spn/expiring?within_days=60`
-- `/api/v1/spn/expiring.csv?within_days=60`
-- `/metrics`
-
 Run quality checks:
 
 ```bash
@@ -43,42 +39,51 @@ ruff check .
 pytest
 ```
 
-## Run with Docker
+## Docker Compose
 
 ```bash
-docker build -t cloudops-platform:local .
-docker run --rm -p 8000:8000 cloudops-platform:local
+docker compose up --build
 ```
 
-Start the API, Prometheus, and Grafana together with `docker compose up --build`.
+- Dashboard/API: http://localhost:8000
+- Prometheus: http://localhost:9090
+- Grafana: http://localhost:3000
+
+Set a strong local `GRAFANA_ADMIN_PASSWORD` before using the monitoring stack beyond a private local machine. Do not expose the default Grafana credentials to a network.
 
 ## Repository layout
 
 ```text
 .github/workflows/       CI and security workflows
 applications/api/        FastAPI operations service
-automation/spn/          SPN lifecycle design and safe reporting
-infrastructure/terraform Azure IaC starter
+applications/dashboard/  Responsive web dashboard
+automation/spn/          Safe SPN expiry reporting design
+containers/              .NET, Node.js, and React image templates
+infrastructure/terraform Azure IaC starter and resource-group module
 monitoring/prometheus/   Prometheus scrape configuration
-tests/                   Automated tests
+tests/                   Automated API and dashboard tests
 docs/                    Architecture documentation
 ```
 
+## Terraform without Azure
+
+Terraform formatting, initialization, and validation run in GitHub Actions without cloud credentials. The default configuration provisions no Azure resources. The optional resource-group module requires an explicit `enable_resource_group=true` plan after an Azure subscription, least-privilege identity, and approval are configured.
+
 ## Security model
 
-- Sample SPN records are synthetic and contain metadata only.
-- This project does not rotate, revoke, or delete real credentials.
+- SPN data is synthetic metadata only. No secret values are included.
+- No live rotation, revocation, or deletion is implemented.
 - Never commit tenant secrets, client secrets, certificates, tokens, kubeconfigs, or Terraform state.
-- Terraform validation and CI do not require an Azure subscription. Cloud deployment remains optional and must use reviewed plans and least-privilege identity.
-- Local demo credentials and Grafana settings must be changed before any shared deployment.
+- Cloud deployment is optional and must use reviewed plans, protected environments, and OIDC/managed identity.
+- Container templates are starting points. Scan built images, generate SBOMs, and pin base images by digest before production use.
 
 ## Roadmap
 
-- [x] API, synthetic SPN expiry reports, tests, Docker, CI foundation
-- [x] Terraform and Prometheus starter configuration
-- [ ] Dashboard UI
-- [ ] Expanded Terraform modules and policy checks
-- [ ] Golden image build matrix, SBOM, and image scanning
+- [x] API, synthetic SPN expiry reports, tests, Docker, and CI foundation
+- [x] Responsive dashboard connected to API
+- [x] Terraform resource-group module behind explicit opt-in
+- [x] .NET, Node.js, and React container templates
+- [ ] Trivy image scanning, SBOM generation, and signing pipeline
 - [ ] Approval-gated Azure OIDC deployment
 - [ ] Grafana dashboards and richer metrics
 - [ ] SPN rotation simulator with approval, audit, and rollback
