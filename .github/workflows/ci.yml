@@ -46,3 +46,18 @@ jobs:
           context: .
           push: false
           tags: cloudops-platform:ci
+
+  terraform-validation:
+    name: Terraform format and validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - name: Check formatting
+        run: terraform -chdir=infrastructure/terraform fmt -check -recursive
+      - name: Initialize without remote state
+        run: terraform -chdir=infrastructure/terraform init -backend=false
+      - name: Validate configuration
+        run: terraform -chdir=infrastructure/terraform validate
