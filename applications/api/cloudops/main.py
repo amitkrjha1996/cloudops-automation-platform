@@ -8,14 +8,15 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query
+from pydantic import BaseModel
 from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
-from cloudops.spn import SAMPLE_CREDENTIALS, build_expiry_report
+from cloudops.spn import SAMPLE_CREDENTIALS, build_expiry_report, simulate_rotation
 
 APP_VERSION = "0.2.0"
 ROOT = Path(__file__).resolve().parents[3]
-DASHBOARD = Path(os.getenv("CLOUDOPS_DASHBOARD_DIR", str(ROOT / "applications" / "dashboard")) )
+DASHBOARD = Path(os.getenv("CLOUDOPS_DASHBOARD_DIR", str(ROOT / "applications" / "dashboard")))
 app = FastAPI(
     title="CloudOps Automation Platform",
     description="Local-first operations, governance, and automation API.",
@@ -86,3 +87,20 @@ def spn_expiry_csv(
         media_type="text/csv",
         headers={"Content-Disposition": 'attachment; filename="spn-expiry-report.csv"'},
     )
+
+
+class RotationSimulationRequest(BaseModel):
+    credential_id: str
+    approved: bool = False
+    validation_passed: bool = True
+
+
+@app.post("/api/v1/spn/rotation/simulate", tags=["identity-governance"])
+def spn_rotation_simulation(request: RotationSimulationRequest) -> dict[str, Any]:
+    """Run a metadata-only rotation simulation. No live identity provider is contacted."""
+    try:
+        return simulate_rotation(
+            request.credential_id, request.approved, request.validation_passed
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
