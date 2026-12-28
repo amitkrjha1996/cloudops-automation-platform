@@ -15,7 +15,7 @@ from cloudops.spn import SAMPLE_CREDENTIALS, build_expiry_report
 
 APP_VERSION = "0.2.0"
 ROOT = Path(__file__).resolve().parents[3]
-DASHBOARD = ROOT / "applications" / "dashboard"
+DASHBOARD = Path(os.getenv("CLOUDOPS_DASHBOARD_DIR", str(ROOT / "applications" / "dashboard")) )
 app = FastAPI(
     title="CloudOps Automation Platform",
     description="Local-first operations, governance, and automation API.",
