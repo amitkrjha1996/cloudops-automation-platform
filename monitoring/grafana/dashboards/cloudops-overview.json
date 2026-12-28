@@ -1,0 +1,28 @@
+{
+  "id": null,
+  "uid": "cloudops-overview",
+  "title": "CloudOps Platform Overview",
+  "tags": ["cloudops", "operations"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "API availability",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 8, "x": 0, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "cloudops_api_up", "refId": "A"}]
+    },
+    {
+      "id": 2,
+      "title": "API health over time",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 16, "x": 8, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "cloudops_api_up", "refId": "A", "legendFormat": "API up"}]
+    }
+  ]
+}
