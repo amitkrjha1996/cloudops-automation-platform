@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: cloudops-automation-platform
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: checksPass
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: CLOUDOPS_MODE
+        value: production
