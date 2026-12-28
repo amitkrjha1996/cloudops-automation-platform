@@ -95,3 +95,38 @@ def report_to_csv(items: list[dict[str, Any]]) -> str:
     writer.writeheader()
     writer.writerows(items)
     return output.getvalue()
+
+
+def simulate_rotation(credential_id: str, approved: bool, validation_passed: bool = True) -> dict[str, Any]:
+    """Simulate a guarded rotation using metadata only; never creates or changes credentials."""
+    known_ids = {item["credential_id"] for item in SAMPLE_CREDENTIALS}
+    if credential_id not in known_ids:
+        raise ValueError("credential_id is not present in the synthetic sample inventory")
+    audit = [{"event": "rotation_requested", "credential_id": credential_id}]
+    if not approved:
+        audit.append({"event": "approval_pending", "credential_id": credential_id})
+        return {
+            "simulation_only": True,
+            "credential_id": credential_id,
+            "status": "approval_pending",
+            "credential_material_accessed": False,
+            "audit": audit,
+        }
+    audit.extend([
+        {"event": "approval_granted", "credential_id": credential_id},
+        {"event": "replacement_creation_simulated", "credential_id": credential_id},
+    ])
+    if validation_passed:
+        audit.append({"event": "replacement_validation_passed", "credential_id": credential_id})
+        status = "ready_for_controlled_cutover"
+    else:
+        audit.append({"event": "validation_failed_rollback_simulated", "credential_id": credential_id})
+        status = "rolled_back"
+    return {
+        "simulation_only": True,
+        "credential_id": credential_id,
+        "status": status,
+        "credential_material_accessed": False,
+        "old_credential_retired": False,
+        "audit": audit,
+    }
