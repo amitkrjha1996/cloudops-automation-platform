@@ -8,6 +8,7 @@ WORKDIR /app
 RUN addgroup --system app && adduser --system --ingroup app app
 COPY pyproject.toml README.md ./
 COPY applications/api/cloudops ./applications/api/cloudops
+COPY applications/dashboard ./applications/dashboard
 RUN pip install --no-cache-dir .
 
 USER app
