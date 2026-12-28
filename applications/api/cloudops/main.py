@@ -61,7 +61,9 @@ def platform_inventory() -> dict[str, Any]:
 @app.get("/api/v1/spn/expiring", tags=["identity-governance"])
 def spn_expiry_report(
     within_days: int = Query(default=60, ge=1, le=730),
-    as_of: datetime | None = Query(default=None, description="Optional ISO-8601 reference time"),
+    as_of: datetime | None = Query(
+        default=None, description="Optional ISO-8601 reference time"
+    ),  # noqa: B008
 ) -> dict[str, Any]:
     """Return synthetic credential expiry metadata. Never returns credential material."""
     reference = as_of or datetime.now(UTC)
@@ -74,7 +76,7 @@ def spn_expiry_report(
 @app.get("/api/v1/spn/expiring.csv", response_class=PlainTextResponse, tags=["identity-governance"])
 def spn_expiry_csv(
     within_days: int = Query(default=60, ge=1, le=730),
-    as_of: datetime | None = Query(default=None),
+    as_of: datetime | None = Query(default=None),  # noqa: B008
 ) -> PlainTextResponse:
     """Download a CSV expiry report using synthetic sample metadata."""
     from cloudops.spn import report_to_csv
