@@ -83,7 +83,14 @@ def build_expiry_report(
 def report_to_csv(items: list[dict[str, Any]]) -> str:
     """Render report rows as CSV."""
     output = io.StringIO()
-    fields = ["application", "credential_id", "owner_team", "expires_at", "days_remaining", "status"]
+    fields = [
+        "application",
+        "credential_id",
+        "owner_team",
+        "expires_at",
+        "days_remaining",
+        "status",
+    ]
     writer = csv.DictWriter(output, fieldnames=fields, extrasaction="ignore")
     writer.writeheader()
     writer.writerows(items)
