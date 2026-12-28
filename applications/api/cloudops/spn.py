@@ -97,7 +97,7 @@ def report_to_csv(items: list[dict[str, Any]]) -> str:
     return output.getvalue()
 
 
-def simulate_rotation(credential_id: str, approved: bool, validation_passed: bool = True) -> dict[str, Any]:
+def simulate_rotation(\n    credential_id: str, approved: bool, validation_passed: bool = True\n) -> dict[str, Any]:
     """Simulate a guarded rotation using metadata only; never creates or changes credentials."""
     known_ids = {item["credential_id"] for item in SAMPLE_CREDENTIALS}
     if credential_id not in known_ids:
@@ -120,7 +120,7 @@ def simulate_rotation(credential_id: str, approved: bool, validation_passed: boo
         audit.append({"event": "replacement_validation_passed", "credential_id": credential_id})
         status = "ready_for_controlled_cutover"
     else:
-        audit.append({"event": "validation_failed_rollback_simulated", "credential_id": credential_id})
+        audit.append(\n            {"event": "validation_failed_rollback_simulated", "credential_id": credential_id}\n        )
         status = "rolled_back"
     return {
         "simulation_only": True,
