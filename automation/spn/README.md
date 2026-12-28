@@ -27,3 +27,26 @@ The dashboard shows a 30-day summary and the full sample inventory.
 7. Keep deletion/revocation disabled unless an operator explicitly approves the exact credential and rollback window.
 
 Never put a real secret in GitHub, an issue, a log, a dashboard, or a test fixture.
+
+
+## Rotation simulator
+
+A guarded metadata-only simulator is available at:
+
+- `POST /api/v1/spn/rotation/simulate`
+
+Example request:
+
+```json
+{
+  "credential_id": "synthetic-cred-001",
+  "approved": true,
+  "validation_passed": true
+}
+```
+
+Set `approved` to false to keep the request in `approval_pending`. Set
+`validation_passed` to false to exercise the rollback path. The simulator accepts only
+synthetic inventory identifiers, returns an audit event list, explicitly reports that
+credential material was not accessed, and never retires an old credential. A successful
+simulation ends at `ready_for_controlled_cutover`, not a live rotation.
