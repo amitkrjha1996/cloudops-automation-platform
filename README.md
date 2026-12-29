@@ -1,3 +1,13 @@
+---
+title: CloudOps Automation Platform
+emoji: ☁️
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # CloudOps Automation Platform
 
 [![CI](https://github.com/amitkrjha1996/cloudops-automation-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/amitkrjha1996/cloudops-automation-platform/actions/workflows/ci.yml)
